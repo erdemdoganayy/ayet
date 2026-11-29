@@ -62,7 +62,8 @@
   .cta { display:inline-flex; align-items:center; gap:10px; background:var(--gold); color:#2B1D0E;
          text-decoration:none; font-weight:700; padding:14px 22px; border-radius:14px; min-height:48px; }
   .cta svg { width:20px; height:20px; }
-  .cta.soon { cursor:default; }
+  .ctas { display:flex; flex-wrap:wrap; gap:12px; }
+  .cta[hidden] { display:none; }
   .note { color:var(--on-deep-muted); font-size:14px; margin-top:12px; }
   .hero-shot { justify-self:center; width:min(340px, 100%); border-radius:22px; overflow:hidden;
                box-shadow:0 24px 60px rgba(0,0,0,.35); aspect-ratio:9/16; background:#163a31; }
@@ -140,11 +141,17 @@
         <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
         <h1 data-t="h1">Günde beş kez, Kur'an'la huzurlu bir an</h1>
         <p class="lead" data-t="lead">Ayet, her namaz vaktinde size Kur'an-ı Kerim'den bir ayet gönderir. Kalabalık ekranlar yok: yalnızca ayet, meali ve namaz vakitleriniz.</p>
-        <a class="cta soon" id="cta" aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2a.7.7 0 0 0 0-1.2l-16-9.2c-.4-.2-.9.1-.9.6z"/></svg>
-          <span data-t="soon">Yakında Google Play'de</span>
-        </a>
-        <p class="note" data-t="note">Ücretsiz · Android · Türkçe, English, العربية</p>
+        <div class="ctas">
+          <a class="cta" id="cta-ios" href="https://apps.apple.com/app/id6839573838" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.05-.9.93-1.99 1.47-3.17 1.38a3.2 3.2 0 0 1-.02-.42c0-1.1.48-2.27 1.33-3.13.42-.44.96-.8 1.6-1.08.65-.28 1.26-.43 1.83-.46.02.22.03.44.03.66h-.35zm4.3 15.92c-.4.93-.88 1.78-1.43 2.57-.75 1.07-1.37 1.81-1.84 2.22-.74.68-1.53 1.03-2.38 1.05-.61 0-1.34-.17-2.2-.53-.86-.35-1.65-.52-2.37-.52-.76 0-1.57.17-2.44.52-.87.36-1.57.54-2.11.56-.82.04-1.63-.32-2.44-1.08-.52-.45-1.16-1.22-1.94-2.31-.83-1.17-1.51-2.52-2.05-4.06C.88 13.11.6 11.47.6 9.88c0-1.82.39-3.39 1.18-4.71A6.9 6.9 0 0 1 4.25 2.7a6.64 6.64 0 0 1 3.34-.94c.66 0 1.52.2 2.58.6 1.06.4 1.74.6 2.04.6.22 0 .98-.24 2.27-.71 1.22-.44 2.25-.62 3.1-.55 2.28.18 4 1.08 5.13 2.7-2.04 1.24-3.05 2.97-3.03 5.19.02 1.73.65 3.17 1.88 4.31.56.53 1.18.94 1.87 1.23-.15.44-.31.86-.48 1.27z"/></svg>
+            <span data-t="ios">App Store'dan indirin</span>
+          </a>
+          <a class="cta" id="cta-play" hidden rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2a.7.7 0 0 0 0-1.2l-16-9.2c-.4-.2-.9.1-.9.6z"/></svg>
+            <span data-t="get">Google Play'den indirin</span>
+          </a>
+        </div>
+        <p class="note" data-t="note">Ücretsiz · iPhone ve iPad · Türkçe, English, العربية</p>
       </div>
       <img class="hero-shot" data-shot="01_home" src="assets/tr_01_home.jpg" alt="" width="540" height="960">
     </div>
@@ -230,15 +237,15 @@
 </footer>
 
 <script>
-  // Google Play bağlantısı yayınlanınca buraya yazılır; boşken düğme "Yakında" gösterir.
+  // Google Play bağlantısı uygulama herkese açılınca buraya yazılır; boşken Play düğmesi gizli kalır.
   const PLAY_URL = "";
 
   const T = {
     en: {
       h1: "Five calm moments with the Quran, every day",
       lead: "Ayet sends you one verse of the Holy Quran at every prayer time. No clutter: just the verse, its translation and your prayer times.",
-      soon: "Coming soon to Google Play", get: "Get it on Google Play",
-      note: "Free · Android · Türkçe, English, العربية",
+      ios: "Download on the App Store", get: "Get it on Google Play",
+      note: "Free · iPhone and iPad · Türkçe, English, العربية",
       verse: "Who have believed and whose hearts have rest in the remembrance of Allah. Verily in the remembrance of Allah do hearts find rest!", ref: "Surah Ar-Ra'd, verse 28",
       fh: "Simple, with everything you need", fs: "Notifications arrive right on time; prayer times are calculated on your phone, offline.",
       f1h: "A verse on time", f1p: "One verse with Arabic and translation at every prayer, or 5–15 minutes before.",
@@ -255,8 +262,8 @@
     ar: {
       h1: "خمس لحظات هادئة مع القرآن كل يوم",
       lead: "يرسل لك تطبيق «آية» آيةً من القرآن الكريم مع كل صلاة. بلا ازدحام: الآية ومواقيت صلاتك فقط.",
-      soon: "قريبًا على Google Play", get: "احصل عليه من Google Play",
-      note: "مجاني · Android · Türkçe، English، العربية",
+      ios: "حمّله من App Store", get: "احصل عليه من Google Play",
+      note: "مجاني · iPhone وiPad · Türkçe، English، العربية",
       verse: "", ref: "سورة الرعد، الآية ٢٨",
       fh: "بسيط، وفيه كل ما تحتاجه", fs: "تصل الإشعارات في وقتها، وتُحسب المواقيت على هاتفك دون إنترنت.",
       f1h: "آية في وقتها", f1p: "آية بالعربية مع كل صلاة، أو قبلها بـ ٥–١٥ دقيقة.",
@@ -274,7 +281,6 @@
   // Türkçe metinler sayfada yazılı; onları başlangıçta saklayıp geri dönüşte kullanıyoruz.
   T.tr = {};
   document.querySelectorAll("[data-t]").forEach(el => { T.tr[el.dataset.t] = el.textContent; });
-  T.tr.get = "Google Play'den indirin";
 
   function apply(lang) {
     const t = T[lang] || T.tr;
@@ -286,11 +292,8 @@
     });
     document.querySelectorAll("[data-shot]").forEach(img => { img.src = `assets/${lang}_${img.dataset.shot}.jpg`; });
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    const cta = document.getElementById("cta");
-    if (PLAY_URL) {
-      cta.href = PLAY_URL; cta.classList.remove("soon"); cta.removeAttribute("aria-disabled");
-      cta.querySelector("span").textContent = t.get;
-    }
+    const play = document.getElementById("cta-play");
+    if (PLAY_URL) { play.href = PLAY_URL; play.hidden = false; }
     try { localStorage.setItem("ayet-lang", lang); } catch (e) {}
   }
 
